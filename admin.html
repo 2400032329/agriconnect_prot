@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | AgriConnect</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1f8e9;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #2e7d32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+  .content {
+    padding: 30px;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>👨‍💼 Admin Dashboard</h1>
+</header>
+<div class="content">
+  <h2>User Management</h2>
+  <table border="1" width="100%" style="border-collapse:collapse; margin-bottom:30px;">
+    <tr><th>User ID</th><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr>
+    <tr><td>F001</td><td>Ravi Kumar</td><td>Farmer</td><td>Pending</td><td><button>Verify</button></td></tr>
+    <tr><td>B101</td><td>Anita Singh</td><td>Buyer</td><td>Active</td><td><button>Block</button></td></tr>
+  </table>
+
+  <h2>Transaction Overview</h2>
+  <table border="1" width="100%" style="border-collapse:collapse;">
+    <tr><th>Order ID</th><th>Buyer</th><th>Farmer</th><th>Amount</th><th>Status</th></tr>
+    <tr><td>TXN001</td><td>Anita Singh</td><td>Ravi Kumar</td><td>₹750</td><td>Completed</td></tr>
+  </table>
+
+  <br><button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+</div>
+</body>
+</html>

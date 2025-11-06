@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Dashboard | AgriConnect</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff8e1;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #4caf50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  .content {
+    padding: 25px;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>👩‍🌾 Farmer Dashboard</h1>
+</header>
+<div class="content">
+  <h2>Add New Product</h2>
+  <form onsubmit="addProduct(event)">
+    <input type="text" id="pname" placeholder="Product Name" required><br>
+    <input type="number" id="pprice" placeholder="Price (₹)" required><br>
+    <input type="number" id="pstock" placeholder="Stock" required><br>
+    <button type="submit">Add Product</button>
+  </form>
+
+  <h2>Your Products</h2>
+  <table id="productTable" border="1" width="100%" style="border-collapse:collapse;">
+    <tr><th>Name</th><th>Price</th><th>Stock</th></tr>
+  </table>
+
+  <br><button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+</div>
+
+<script>
+function addProduct(event) {
+  event.preventDefault();
+  const name = document.getElementById('pname').value;
+  const price = document.getElementById('pprice').value;
+  const stock = document.getElementById('pstock').value;
+  const table = document.getElementById('productTable');
+  const row = table.insertRow();
+  row.insertCell(0).innerText = name;
+  row.insertCell(1).innerText = "₹" + price;
+  row.insertCell(2).innerText = stock;
+
+  document.getElementById('pname').value = '';
+  document.getElementById('pprice').value = '';
+  document.getElementById('pstock').value = '';
+}
+</script>
+
+  <button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+</div>
+</body>
+</html>

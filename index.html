@@ -1,15 +1,224 @@
- <!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Farmers Value App</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div id="root"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriConnect | Farmer Entrepreneurship Platform</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f8fdf8;
+      color: #333;
+    }
 
-    <!-- React app entry point -->
-    <script type="module" src="src/index.js"></script>
-  </body>
+    header {
+      background: linear-gradient(90deg, #2e7d32, #4caf50);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    p {
+      margin-top: 5px;
+      color: #e8f5e9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #2e7d32;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .role-card {
+      background-color: #e8f5e9;
+      border: 2px solid #a5d6a7;
+      border-radius: 10px;
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      margin: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .role-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .role-card h3 {
+      margin-top: 10px;
+      color: #1b5e20;
+    }
+
+    .login-section {
+      display: none;
+      margin-top: 30px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #2e7d32;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    footer {
+      background-color: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 600px) {
+      .roles {
+        flex-direction: column;
+        align-items: center;
+      }
+      .role-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AgriConnect Platform</h1>
+    <p>Empowering Farmers • Connecting Buyers • Building Rural Entrepreneurship</p>
+  </header>
+
+  <div class="container">
+    <h2>Select Your Role</h2>
+    <div class="roles">
+      <div class="role-card" onclick="showLogin('admin')">
+        👨‍💼
+        <h3>Admin</h3>
+        <p>Manage platform, users & transactions</p>
+      </div>
+      <div class="role-card" onclick="showLogin('farmer')">
+        👩‍🌾
+        <h3>Farmer</h3>
+        <p>List, manage and sell value-added products</p>
+      </div>
+      <div class="role-card" onclick="showLogin('buyer')">
+        🛒
+        <h3>Buyer</h3>
+        <p>Browse, order and review products</p>
+      </div>
+    </div>
+
+    <!-- Login Forms -->
+    <div id="admin" class="login-section">
+      <h2>Admin Login</h2>
+      <input type="text" placeholder="Admin ID" /><br />
+      <input type="password" placeholder="Password" /><br />
+      <button onclick="login('admin')">Login</button>
+
+    </div>
+
+    <div id="farmer" class="login-section">
+      <h2>Farmer Login</h2>
+      <input type="text" placeholder="Farmer ID / Email" /><br />
+      <input type="password" placeholder="Password" /><br />
+      <button onclick="login('farmer')">Login</button>
+    </div>
+
+    <div id="buyer" class="login-section">
+      <h2>Buyer Login</h2>
+      <input type="text" placeholder="Email or Username" /><br />
+      <input type="password" placeholder="Password" /><br />
+      <button onclick="login('buyer')">Login</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 AgriConnect | Designed to Empower Farmers 🌾</p>
+  </footer>
+
+  <script>
+  // Show login form for selected role
+  function showLogin(role) {
+    document.querySelectorAll('.login-section').forEach(div => {
+      div.style.display = 'none';
+    });
+    document.getElementById(role).style.display = 'block';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+
+  // Sample login credentials
+  const credentials = {
+    admin: { username: "admin123", password: "admin@123" },
+    farmer: { username: "farmer123", password: "farm@123" },
+    buyer: { username: "buyer123", password: "buy@123" }
+  };
+
+  // Login validation
+  function login(role) {
+    const username = document.querySelector(`#${role} input[type='text']`).value.trim();
+    const password = document.querySelector(`#${role} input[type='password']`).value.trim();
+    const user = credentials[role];
+
+    if (username === user.username && password === user.password) {
+      alert("✅ Login Successful! Redirecting to " + role + " dashboard...");
+      setTimeout(() => {
+        if (role === "admin") window.location.href = "admin.html";
+        if (role === "farmer") window.location.href = "farmer.html";
+        if (role === "buyer") window.location.href = "buyer.html";
+      }, 700);
+    } else {
+      alert("❌ Invalid username or password. Please try again.");
+    }
+  }
+</script>
+
+</body>
 </html>

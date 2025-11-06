@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyer Dashboard | AgriConnect</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #e3f2fd;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #1976d2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  .content {
+    padding: 25px;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛒 Buyer Dashboard</h1>
+</header>
+<div class="content">
+  <h2>Available Products</h2>
+
+  <div class="product">
+    <h3>Organic Mango Jam</h3>
+    <p>₹250 / 500g</p>
+    <button onclick="addToCart('Organic Mango Jam', 250)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <h3>Cold-Pressed Groundnut Oil</h3>
+    <p>₹600 / 1L</p>
+    <button onclick="addToCart('Groundnut Oil', 600)">Add to Cart</button>
+  </div>
+
+  <h2>🛍 Your Cart</h2>
+  <table id="cartTable" border="1" width="100%" style="border-collapse:collapse;">
+    <tr><th>Product</th><th>Price</th></tr>
+  </table>
+
+  <p><strong>Total: ₹<span id="total">0</span></strong></p>
+  <button onclick="checkout()">Place Order</button>
+  <br><br>
+  <button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+</div>
+
+<script>
+let total = 0;
+function addToCart(name, price) {
+  const table = document.getElementById('cartTable');
+  const row = table.insertRow();
+  row.insertCell(0).innerText = name;
+  row.insertCell(1).innerText = "₹" + price;
+  total += price;
+  document.getElementById('total').innerText = total;
+}
+
+function checkout() {
+  alert('Order placed successfully! Total Amount: ₹' + total);
+  total = 0;
+  document.getElementById('total').innerText = '0';
+  document.getElementById('cartTable').innerHTML = '<tr><th>Product</th><th>Price</th></tr>';
+}
+</script>
+
+  <button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+</div>
+</body>
+</html>
